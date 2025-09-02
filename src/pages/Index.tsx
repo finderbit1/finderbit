@@ -1,32 +1,46 @@
-
-import Header from "@/components/Header";
-import HeroSection from "@/components/HeroSection";
-import ServicesSection from "@/components/ServicesSection";
-import StatsSection from "@/components/StatsSection";
-import TestimonialsSection from "@/components/TestimonialsSection";
-import TechnologiesSection from "@/components/TechnologiesSection";
-import PortfolioSection from "@/components/PortfolioSection";
-import CTASection from "@/components/CTASection";
+import { useEffect } from "react";
+import Navigation from "@/components/Navigation";
+import Hero from "@/components/Hero";
+import Services from "@/components/Services";
+import SystemsCatalog from "@/components/SystemsCatalog";
+import Technologies from "@/components/Technologies";
+import Portfolio from "@/components/Portfolio";
 import Footer from "@/components/Footer";
-import BitcoinCoin from "@/components/BitcoinCoin";
-import RocketBM from "@/components/RocketBM";
+import ScrollToTop from "@/components/ScrollToTop";
 
 const Index = () => {
+  useEffect(() => {
+    // Smooth scroll for anchor links
+    const handleClick = (e: Event) => {
+      const target = e.target as HTMLAnchorElement;
+      if (target.hash) {
+        e.preventDefault();
+        const element = document.querySelector(target.hash);
+        if (element) {
+          element.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+          });
+        }
+      }
+    };
+
+    document.addEventListener('click', handleClick);
+    return () => document.removeEventListener('click', handleClick);
+  }, []);
+
   return (
-    <div className="min-h-screen">
-      <Header />
-      <BitcoinCoin />
-      <RocketBM />
+    <div className="min-h-screen bg-background">
+      <Navigation />
       <main>
-        <HeroSection />
-        <StatsSection />
-        <ServicesSection />
-        <TestimonialsSection />
-        <TechnologiesSection />
-        <PortfolioSection />
-        <CTASection />
+        <Hero />
+        <Services />
+        <SystemsCatalog />
+        <Technologies />
+        <Portfolio />
       </main>
       <Footer />
+      <ScrollToTop />
     </div>
   );
 };
